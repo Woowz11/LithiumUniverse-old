@@ -1,7 +1,25 @@
-﻿namespace LithiumUniverse;
+﻿using WLO;
+
+namespace LithiumUniverse;
 
 public class Program{
-    public static void Main(string[] Args){
-        Console.WriteLine("hi");
+    public static int Main(string[] Args){
+        try{
+            WL.WoowzLib.Start(new WoowzLibInfo(
+                Name: "Lithium Universe",
+                Version: 0,
+                Engine: "Lithium Universe Engine & WoowzLib",
+                EngineVersion: 0,
+                Author: "Woowz11",
+                License: "Soon..."
+            ));
+            
+            
+        }catch(Exception e){
+            Logger.Fatal("Произошла фатальная ошибка внутри Lithium Universe!", e);
+            return 1;
+        }
+
+        return 0;
     }
 }

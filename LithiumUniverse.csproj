@@ -9,4 +9,10 @@
         <OutputType>Exe</OutputType>
     </PropertyGroup>
 
+    <ItemGroup>
+        <ProjectReference Include="..\WoowzLib\WoowzLib.Core\WoowzLib.Core.csproj" />
+        <!--<ProjectReference Include="..\WoowzLib\WoowzLib.Logger\WoowzLib.Logger.csproj" />
+        <ProjectReference Include="..\WoowzLib\WoowzLib.Window\WoowzLib.Window.csproj" />-->
+    </ItemGroup>
+
 </Project>
