@@ -1,5 +1,4 @@
-﻿using WLO;
-using WoowzEngine;
+﻿using WoowzEngine;
 
 namespace LithiumUniverse;
 
@@ -7,8 +6,8 @@ public static class Game{
     public static int Main(string[] Args){
         try{
             WE.Start("LithiumUniverse");
-            
-            Window = new Window();
+
+            WE.CreateMainWindow();
             
             WE.CreateCycle(MainEvents.Update, MainEvents.Render);
             
@@ -19,8 +18,6 @@ public static class Game{
 
         return 0;
     }
-
-    public static Window Window;
 
     public static int UpdateFPS = 0;
     public static int RenderFPS = 0;

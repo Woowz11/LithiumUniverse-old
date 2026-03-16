@@ -1,4 +1,5 @@
 ﻿using WLO;
+using WoowzEngine;
 
 namespace LithiumUniverse;
 
@@ -26,8 +27,8 @@ public static class MainEvents{
             __RenderTimerFPS += TD.DeltaTimeS;
             if(__RenderTimerFPS > 0.5f){ __RenderTimerFPS = 0; Game.RenderFPS = (int)TD.FPS; }
             
-            if(Game.Window.Alive){ Game.Window.RenderMessage("HELP ME", ColorB.Gray);
-                Game.Window.Title = WL.WoowzLib.ProjectInfo.Name + " (" + Game.UpdateFPS + "|" + Game.RenderFPS + ")";
+            if(WE.MainWindow.Alive){ WE.MainWindow.Render();
+                WE.MainWindow.Title = WL.WoowzLib.ProjectInfo.Name + " (" + Game.UpdateFPS + "|" + Game.RenderFPS + ")";
             }
         }catch(Exception e){
             Logger.Error("Произошла ошибка при рендере игры!", e);
