@@ -1,4 +1,5 @@
 ﻿using WLO;
+using WoowzEngine;
 
 namespace LithiumUniverse;
 
@@ -14,6 +15,7 @@ public class Program{
                 License: "Soon..."
             ));
             
+            Class1.test();
             
         }catch(Exception e){
             Logger.Fatal("Произошла фатальная ошибка внутри Lithium Universe!", e);
