@@ -3,17 +3,14 @@ using WoowzEngine;
 
 namespace LithiumUniverse;
 
-public class Program{
+public class Game{
     public static int Main(string[] Args){
         try{
             WE.Start("LithiumUniverse");
             
-            WE.CreateCycle(TD => {
-                    Logger.Info(TD.FPS);
-            },
-            TD => {
-                
-            });
+            Window = new Window();
+            
+            WE.CreateCycle(MainEvents.Update, MainEvents.Render);
             
         }catch(Exception e){
             Logger.Fatal("Произошла фатальная ошибка внутри Lithium Universe!", e);
@@ -22,4 +19,9 @@ public class Program{
 
         return 0;
     }
+
+    public static Window Window;
+
+    public static int UpdateFPS = 0;
+    public static int RenderFPS = 0;
 }
