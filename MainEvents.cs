@@ -29,6 +29,8 @@ public static class MainEvents{
             
             if(WE.MainWindow.Alive){ WE.MainWindow.Render();
                 WE.MainWindow.Title = WL.WoowzLib.ProjectInfo.Name + " (" + Game.UpdateFPS + "|" + Game.RenderFPS + ")";
+
+                //WE.MainWindow.Transparent = (byte)(WL.Math.DSin(TD.Tick * 0.01f) * 255);
             }
         }catch(Exception e){
             Logger.Error("Произошла ошибка при рендере игры!", e);
