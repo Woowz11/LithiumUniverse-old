@@ -3,7 +3,7 @@ using WoowzEngine;
 
 namespace LithiumUniverse;
 
-public class Game{
+public static class Game{
     public static int Main(string[] Args){
         try{
             WE.Start("LithiumUniverse");
@@ -13,7 +13,7 @@ public class Game{
             WE.CreateCycle(MainEvents.Update, MainEvents.Render);
             
         }catch(Exception e){
-            Logger.Fatal("Произошла фатальная ошибка внутри Lithium Universe!", e);
+            Logger.Fatal("Произошла фатальная ошибка внутри LithiumUniverse!", e);
             return 1;
         }
 
