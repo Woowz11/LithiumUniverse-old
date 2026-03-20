@@ -1,12 +1,14 @@
-﻿using WoowzEngine;
+﻿using WLO;
+using WoowzEngine;
+using Version = WLO.Version;
 
 namespace LithiumUniverse;
 
 public static class Game{
     public static int Main(string[] Args){
-        WE.teststart();
+        WE.Initialize(new ProjectInfo("Lithium Universe", null, "Woowz11"));
         
-        WE.teststop();
+        Console.WriteLine(WL.Core.ProjectInfo);
 
         return 0;
     }
