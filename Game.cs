@@ -8,7 +8,7 @@ public static class Game{
     public static int Main(string[] Args){
         WE.Initialize(new ProjectMetadata("Lithium Universe", null, "Woowz11"));
 
-        WL.Logger.StatusInfo[64] = new StatusInfo{ Symbol = '?' };
+        WL.Logger.StatusInfo[64] = new StatusInfo{ Symbol = '+' };
         
         void test(){
             Logger.Info("hello INFO");
@@ -24,7 +24,21 @@ public static class Game{
             Logger.Custom(64, "nia", "hello CUSTOM 64");
             
             Logger.Custom(128, "nia", "hello CUSTOM 128");
+            
+            Logger.Info("multiline\nmultiline\nmultiline\nmultiline\nmultiline");
+            
+            Console.WriteLine("hello from consoles");
+            
+            Console.Write("test");
+            Console.Write("test");
+            Console.Write("test");
+            Console.Write("test");
+            Console.Write("\n");
         }
+        
+        test();
+        
+        //WL.__Base.Terminate();
         
         test();
 
