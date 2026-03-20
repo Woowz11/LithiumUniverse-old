@@ -8,15 +8,16 @@
         <Platforms>AnyCPU</Platforms>
         <OutputType>Exe</OutputType>
         
-        <Version>0.0.0.26</Version>
+        <Version>0.0.0.36</Version>
     </PropertyGroup>
 
     <ItemGroup>
         <ProjectReference Include="..\WoowzEngine\WoowzEngine.csproj" />
+        <ProjectReference Include="..\WoowzLib\WoowzLib.Logger\WoowzLib.Logger.csproj" />
     </ItemGroup>
 
     <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
-      <Exec Command="&quot;W:\Other\WoowzLib\VersionUpdater\bin\Release\net8.0\VersionUpdater.exe&quot; &quot;W:\Other\LithiumUniverse\LithiumUniverse.csproj&quot;" />
+      <Exec Command="&quot;W:\Other\WoowzLib\VersionUpdater\bin\Release\net8.0\VersionUpdater.exe&quot; &quot;W:\Other\LithiumUniverse\LithiumUniverse.csproj&quot;&#xA;dotnet restore" />
     </Target>
 
 </Project>
