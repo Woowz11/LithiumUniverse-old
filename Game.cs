@@ -6,9 +6,10 @@ namespace LithiumUniverse;
 
 public static class Game{
     public static int Main(string[] Args){
-        WE.Initialize(new ProjectInfo("Lithium Universe", null, "Woowz11"));
+        WE.Initialize(new ProjectMetadata("Lithium Universe", null, "Woowz11"));
         
-        Console.WriteLine(WL.Core.ProjectInfo);
+        Console.WriteLine(WL.Core.Metadata.Project);
+        Console.WriteLine(WL.Core.Metadata.Engine );
 
         return 0;
     }
