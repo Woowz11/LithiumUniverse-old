@@ -11,14 +11,36 @@ public static class Game{
         Window.OnCreate += window1 => {
             Logger.Info("СОЗДАНО ОКНО " + window1);
         };
-        
-        WindowClass testclass = new WindowClass("WOOWZLIB_TEST");
 
+        Window.OnDestroy += window1 => {
+            Logger.Info("УНИЧТОЖЕНО ОКНО " + window1);
+        };
+        
+        WindowClass testclass = new WindowClass("WOOWZLIB_TEST",
+            (window1, message, wp, lp) => {
+                if(message == Native.Raw.Windows.WM_PAINT){
+                    Native.Raw.Windows.PAINTSTRUCT PS;
+                    IntPtr HDC = Native.Raw.Windows.BeginPaint(window1.Handle, out PS);
+
+                    int RED = 0X0000FF;
+                    IntPtr Brush = Native.Raw.Windows.CreateSolidBrush(RED);
+                    Native.Raw.Windows.FillRect(HDC, ref PS.rcPaint, Brush);
+
+                    Native.Raw.Windows.DeleteObject(Brush);
+
+                    Native.Raw.Windows.EndPaint(window1.Handle, ref PS);
+                    
+                    return IntPtr.Zero;
+                }
+
+                return null;
+            });
+        
         Window window = new Window(testclass);
 
         Native.Raw.Windows.ShowWindow(window.Handle, 1);
         
-        while(true){
+        while(window.Alive){
             Window.UpdateWindows();
         }
         
