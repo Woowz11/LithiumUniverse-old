@@ -37,6 +37,12 @@ public static class Game{
         }
         
         test();
+
+        WL.Core.OnClose += reason => { Logger.Info(reason); };
+
+        //throw new Exception();
+        
+        //while(true){}
         
         //WL.__Base.Terminate();
         
