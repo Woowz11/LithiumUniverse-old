@@ -31,7 +31,11 @@ public static class Game{
         
         Window window = new Window(testclass);
 
-        window.ClientSize = new Vector2UI(800, 600);
+        window.OnVisible += (window1, b) => {
+            Logger.Info("ОКНО ВИДИМОЕ? " + b);
+        };
+
+        window.Visible = true;
         
         int i = 0;
         while(window.Alive){
