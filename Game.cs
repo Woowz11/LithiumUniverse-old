@@ -8,26 +8,6 @@ namespace LithiumUniverse;
 public static class Game{
     public static int Main(string[] Args){
         WE.Initialize(new ProjectMetadata("Lithium Universe", null, "Woowz11"));
-
-        Window.OnCreate += window1 => {
-            Logger.Info("СОЗДАНО ОКНО " + window1);
-        };
-
-        Window.OnDestroy += window1 => {
-            Logger.Info("УНИЧТОЖЕНО ОКНО " + window1);
-        };
-
-        WL.Core.OnTerminate += () => {
-            Logger.Info("1");
-        };
-        
-        WL.Core.OnTerminate += () => {
-            Logger.Info("2");
-        };
-        
-        WL.Core.OnTerminate += () => {
-            Logger.Info("3");
-        };
         
         WindowClass testclass = new WindowClass("WOOWZLIB_TEST",
             (window1, message, wp, lp) => {
@@ -50,17 +30,19 @@ public static class Game{
             });
         
         Window window = new Window(testclass);
-        window.OnTitleChange += (window1, s) => {
-            return s + " SEX PRO";
-        };
 
-        Native.Raw.Windows.ShowWindow(window.Handle, 1);
-
-        window.Title = "hello";
-
+        window.ClientSize = new Vector2UI(800, 600);
+        
         int i = 0;
         while(window.Alive){
-            window.Title = (i++).ToString();
+            i++;
+
+            float t = i / 1000000f;
+            //window.Position = new Vector2I((int)((MathF.Sin(t) + 1) * 0.5f * 800), (int)((MathF.Cos(t) + 1) * 0.5f * 800));
+
+            //window.Size = new Vector2UI((uint)((MathF.Sin(t) + 1) * 0.5f * 800 + 120), 600);
+            
+            window.Title = "Title " + window.Size.ToSizeString() + " | " + window.ClientSize.ToSizeString() + " | " + window.Position.ToPositionString() + " | " + window.ClientPosition.ToPositionString();
             
             Window.UpdateWindows();
         }
