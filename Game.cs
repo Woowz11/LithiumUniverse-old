@@ -1,5 +1,6 @@
 ﻿using WL;
 using WLO;
+using WLO.Vector;
 using WoowzEngine;
 
 namespace LithiumUniverse;
@@ -14,6 +15,18 @@ public static class Game{
 
         Window.OnDestroy += window1 => {
             Logger.Info("УНИЧТОЖЕНО ОКНО " + window1);
+        };
+
+        WL.Core.OnTerminate += () => {
+            Logger.Info("1");
+        };
+        
+        WL.Core.OnTerminate += () => {
+            Logger.Info("2");
+        };
+        
+        WL.Core.OnTerminate += () => {
+            Logger.Info("3");
         };
         
         WindowClass testclass = new WindowClass("WOOWZLIB_TEST",
@@ -37,10 +50,18 @@ public static class Game{
             });
         
         Window window = new Window(testclass);
+        window.OnTitleChange += (window1, s) => {
+            return s + " SEX PRO";
+        };
 
         Native.Raw.Windows.ShowWindow(window.Handle, 1);
-        
+
+        window.Title = "hello";
+
+        int i = 0;
         while(window.Alive){
+            window.Title = (i++).ToString();
+            
             Window.UpdateWindows();
         }
         
