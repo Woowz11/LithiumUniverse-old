@@ -8,7 +8,7 @@
         <Platforms>AnyCPU</Platforms>
         <OutputType>Exe</OutputType>
         
-        <Version>0.0.0.255</Version>
+        <Version>0.0.0.257</Version>
     </PropertyGroup>
 
     <ItemGroup>
