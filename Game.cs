@@ -8,12 +8,8 @@ public static class Game{
         WE.Initialize(new ProjectMetadata("Lithium Universe", null, "Woowz11"));
         
         WLWindow window = new WLWindow(new WLWindow.Constructor());
-
-        int i = 0;
+        
         while(window.Alive){
-            i++;
-            window.Title = i.ToString();
-            
             WLWindow.UpdateWindows();
         }
         
