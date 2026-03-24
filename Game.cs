@@ -10,21 +10,26 @@ public static class Game{
         WE.Initialize(new ProjectMetadata("Lithium Universe", null, "Woowz11"));
         
         Window.OnDestroy += window1 => {
-            Logger.Info(window1 + " destroy)");
+            Logger.Info(window1 + " <- DESTROYING");
         };
         
         WindowClass test = new WindowClass("WOOWZLEGACY");
         Window window = new Window(test);
+
+        void create(string Class, Vector2I Position, Vector2UI Size){
+            Window w = new Window(Class, new Window.WindowConstructor{
+                Parent = window,
+                Position = Position,
+                Size = Size
+            });
+        }
+
+        create(WindowClass.Default_Button, Vector2I.Zero, Vector2UI.One * 100);
+        create(WindowClass.Default_Button, new Vector2I(100, 0), Vector2UI.One * 100);
+        create(WindowClass.Default_Button, new Vector2I(0, 100), Vector2UI.One * 100);
+        create(WindowClass.Default_Button, new Vector2I(100, 100), Vector2UI.One * 100);
         
-        Window window2 = new Window(WindowClass.Default_Button, new Window.WindowConstructor{
-            Parent = window
-        });
-
-        window2.Size = new Vector2UI(200, 100);
-
-        window2.Style = Native.Raw.Windows.BS_RADIOBUTTON;
-        window2.Title = "test тестируйте)";
-        Logger.Info(window2.Style);
+        Logger.Info(window);
         
         while(window.Alive){
             if(window.Alive){ window.Title = window.Position.ToPositionString() + " | " + window.Size.ToSizeString(); }
