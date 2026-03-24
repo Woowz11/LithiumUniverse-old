@@ -8,13 +8,14 @@
         <Platforms>AnyCPU</Platforms>
         <OutputType>Exe</OutputType>
         
-        <Version>0.0.0.253</Version>
+        <Version>0.0.0.255</Version>
     </PropertyGroup>
 
     <ItemGroup>
         <ProjectReference Include="..\WoowzEngine\WoowzEngine.csproj" />
         <ProjectReference Include="..\WoowzLib\WoowzLib.Logger\WoowzLib.Logger.csproj" />
         <ProjectReference Include="..\WoowzLib\WoowzLib.System\WoowzLib.System.csproj" />
+        <ProjectReference Include="..\WoowzLib\WoowzLib.Window\WoowzLib.Window.csproj" />
     </ItemGroup>
 
     <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
