@@ -15,10 +15,18 @@ public static class Game{
         
         WindowClass test = new WindowClass("WOOWZLEGACY");
         Window window = new Window(test);
-
-        Window window2 = new Window("Edit");
         
-        while(window.Alive | window2.Alive){
+        Window window2 = new Window(WindowClass.Default_Button, new Window.WindowConstructor{
+            Parent = window
+        });
+
+        window2.Size = new Vector2UI(200, 100);
+
+        window2.Style = Native.Raw.Windows.BS_RADIOBUTTON;
+        window2.Title = "test тестируйте)";
+        Logger.Info(window2.Style);
+        
+        while(window.Alive){
             if(window.Alive){ window.Title = window.Position.ToPositionString() + " | " + window.Size.ToSizeString(); }
 
             Window.UpdateWindows();
