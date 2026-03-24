@@ -1,6 +1,4 @@
-﻿using WL;
-using WLO;
-using WLO.Vector;
+﻿using WLO;
 using WoowzEngine;
 
 namespace LithiumUniverse;
@@ -11,11 +9,11 @@ public static class Game{
         
         WLWindow window = new WLWindow(new WLWindow.Constructor());
 
-        window.OnClose += _ => {
-            return false;
-        };
-        
+        int i = 0;
         while(window.Alive){
+            i++;
+            window.Title = i.ToString();
+            
             WLWindow.UpdateWindows();
         }
         
